@@ -1,1 +1,161 @@
-
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le calendrier de l’Avent de Nanou &amp; Daddy</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--vert:#14452f;--vert2:#0d2f20;--rouge:#b3202a;--creme:#f7ecd2;--vertp:#2f7a4d;--or:#e9b93a;--txt:#fff8e6;--g:10px;
+ color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at top,var(--vert) 0%,var(--vert2) 100%) fixed;color:var(--txt);font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;padding:.8rem 1rem}
+header{text-align:center;margin-bottom:.8rem}
+h1{font-family:Caveat,"Brush Script MT",cursive;font-size:clamp(2rem,5.2vw,3.6rem);margin:0;line-height:1.05;color:var(--or);text-shadow:0 2px 6px #0007}
+header p{margin:.2rem 0 0;font-size:clamp(1.05rem,2vw,1.5rem)}
+#bar{display:none;gap:.6rem;align-items:center;justify-content:center;flex-wrap:wrap;background:#0006;border:2px dashed var(--or);border-radius:12px;padding:.4rem .8rem;margin-bottom:.6rem;font-size:1.1rem}
+body.apercu #bar,body.sim #bar{display:flex}
+body.sim #tout,body.sim #cpt{display:none}
+#sim{font:inherit;font-size:1.2rem;padding:.4rem;border-radius:10px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--or);color:#3a2600;border:0;border-radius:14px;padding:.7rem 1.4rem;font-size:1.3rem;font-weight:bold;min-height:56px}
+.btn:focus-visible,.door:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#grid{--s:min(calc((100vw - 2rem - 8*var(--g))/9),calc((100dvh - 9.5rem - 2*var(--g))/3));display:grid;grid-template-columns:repeat(9,var(--s));grid-auto-rows:var(--s);gap:var(--g);grid-auto-flow:dense}
+.door{position:relative;perspective:700px;border:0;padding:0;background:none;color:inherit;border-radius:10px}
+.door.big{grid-column:5/span 2;grid-row:2/span 2}
+.in{position:absolute;inset:0;border-radius:10px;background:#071a11;box-shadow:inset 0 0 12px #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1em;font-size:calc(var(--s)*.3)}
+.in small{font-family:Caveat,cursive;font-size:.7em;color:var(--or)}
+.leaf{position:absolute;inset:0;border-radius:10px;transform-origin:left center;transition:transform .8s cubic-bezier(.3,.7,.3,1);display:flex;align-items:center;justify-content:center;border:3px solid #fff4;box-shadow:0 4px 10px #0008;backface-visibility:hidden}
+.c0 .leaf{background:linear-gradient(135deg,#d03540,var(--rouge));color:var(--creme)}
+.c1 .leaf{background:linear-gradient(135deg,#fffaf0,var(--creme));color:var(--rouge)}
+.c2 .leaf{background:linear-gradient(135deg,var(--vertp),#1f5c38);color:var(--creme)}
+.big .leaf{background:linear-gradient(135deg,#f3d36a,var(--or));color:#7a1a1f;border-color:#fff8}
+.num{font-family:Caveat,"Brush Script MT",cursive;font-size:calc(var(--s)*.58);line-height:1}
+.big .num{font-size:calc(var(--s)*.9)}
+.star{position:absolute;top:6%;right:8%;font-size:calc(var(--s)*.42)}
+.door.open .leaf{transform:rotateY(-118deg)}
+.door.shake{animation:sh .55s}
+@keyframes sh{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-3deg)}40%{transform:translateX(7px) rotate(3deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+body.apercu .in::after{content:"❌ à compléter";font-size:.38em;font-family:Georgia,serif;font-weight:bold;color:#ffb3b3;text-align:center;line-height:1.1}
+body.apercu .door.ok .in::after{content:"✅ prête";color:#9be7ae}
+#cpt{font-weight:bold;color:var(--or)}
+#toast{position:fixed;left:50%;bottom:6%;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:20;background:var(--creme);color:#5a1015;border:4px solid var(--rouge);border-radius:18px;padding:1rem 1.6rem;font-size:clamp(1.2rem,2.6vw,1.8rem);text-align:center;max-width:90vw;transition:.35s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:0;border-radius:24px;padding:0;width:min(92vw,760px);max-height:92dvh;background:var(--creme);color:#2b1a0f;box-shadow:0 10px 50px #000b}
+dialog::backdrop{background:#000a}
+.m{padding:1.4rem 1.6rem 1.6rem;text-align:center;overflow:auto;max-height:92dvh}
+.m .d{font-family:Caveat,cursive;font-size:2.2rem;color:var(--rouge);margin:0}
+.m h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:.2rem 0 .8rem}
+.m img,.m video{width:100%;max-height:52dvh;object-fit:contain;border-radius:14px;background:#000;border:6px solid #fff;box-shadow:0 3px 12px #0004}
+.m .ph{padding:2.5rem 1rem;border-radius:14px;background:#e6d6ab;font-size:1.4rem}
+.m p.t{font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.4;margin:.9rem 0 1.2rem}
+@media (max-width:699px){
+ html,body{height:auto}body{overflow:auto}main{height:auto;min-height:100%}
+ #grid{--g:8px;--s:calc((100vw - 2rem - 3*var(--g))/4);grid-template-columns:repeat(4,var(--s))}
+ .door.big{grid-column:span 2;grid-row:span 2}
+}
+@media (prefers-reduced-motion:reduce){.leaf{transition:none}.door.shake{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+ <header>
+  <h1>Le calendrier de l’Avent de Nanou &amp; Daddy</h1>
+  <p>Avec tout notre amour, Eléonore, Aristide, Sarah et Frédéric 🎄</p>
+ </header>
+ <div id="bar"><b id="mt">Mode aperçu</b> <span id="cpt"></span>
+  <label>Faire comme si on était le <select id="sim"></select></label>
+  <button class="btn" id="tout">Tout ouvrir</button>
+  <button class="btn" id="ref">Refermer toutes les portes</button></div>
+ <div id="grid"></div>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="dlg"><div class="m" id="mod"></div></dialog>
+<script>
+// ====== CONTENU : une entrée par jour (exemples) ======
+// type: "photo" | "video" ; src: lien du fichier (vide = exemple)
+const DAYS={};
+for(let n=1;n<=24;n++){DAYS[n]={type:n%3===0||n===24?"video":"photo",titre:n===24?"Joyeux Noël !":"Surprise du "+n+" décembre",texte:"Exemple : ici, un petit mot de la famille pour accompagner la "+(n%3===0||n===24?"vidéo":"photo")+".",src:""};}
+DAYS[1]={type:"video",titre:"Le premier jour de l’Avent !",texte:"Avec tout notre amour, pour ouvrir ce calendrier. 🎄",src:"jour01.mp4"};
+const ORDRE=[7,19,3,14,22,9,1,16,11,5,20,12,2,17,8,23,4,13,21,6,18,10,15];
+const ANNEE=2026,KEY="avent"+ANNEE;
+const grid=document.getElementById("grid"),dlg=document.getElementById("dlg"),mod=document.getElementById("mod"),toast=document.getElementById("toast");
+let apercu=false,opened=new Set();
+const pad=n=>String(n).padStart(2,"0");
+function parisDay(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris"}).format(new Date());}
+const unlocked=n=>window._sim?n<=window._sim:parisDay()>=ANNEE+"-12-"+pad(n);
+function load(){try{opened=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){opened=new Set()}}
+function save(){if(apercu||window._sim)return;try{localStorage.setItem(KEY,JSON.stringify([...opened]))}catch(e){}}
+const ph=(n,v)=>"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#2f7a4d"/><text x="400" y="290" font-size="170" text-anchor="middle">'+(v?"🎬":"📷")+'</text><text x="400" y="420" font-size="48" fill="#fff8e6" text-anchor="middle" font-family="Georgia">Photo d’exemple – case '+n+'</text></svg>');
+const doors={};
+function build(){
+ const seq=ORDRE.slice();seq.splice(11,0,24);
+ seq.forEach((n,i)=>{
+  const b=document.createElement("button");
+  b.className="door c"+(i%3)+(n===24?" big":"");b.dataset.n=n;b.setAttribute("aria-label","Case numéro "+n);
+  const ico=DAYS[n].type==="video"?"🎬":"📷";
+  b.innerHTML='<div class="in"><span>'+ico+'</span><small>'+n+'</small></div><div class="leaf"><span class="num">'+n+'</span>'+(n===24?'<span class="star">⭐</span>':'')+'</div>';
+  b.onclick=()=>clic(n);grid.appendChild(b);doors[n]=b;
+ });
+}
+function paint(){let k=0;for(const n in doors){doors[n].classList.toggle("open",opened.has(+n));const ok=!!DAYS[n].src;doors[n].classList.toggle("ok",ok);if(ok)k++;}document.getElementById("cpt").textContent="– "+k+" case"+(k>1?"s":"")+" sur 24 avec un vrai contenu";}
+function clic(n){
+ const d=doors[n];
+ if(opened.has(n)){show(n);return;}
+ if(unlocked(n)||apercu){opened.add(n);save();paint();setTimeout(()=>show(n),750);return;}
+ d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");
+ toast.textContent="🎅 Patience ! La case du "+n+" s’ouvrira le "+n+" décembre.";
+ toast.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove("on"),3800);
+}
+function show(n){
+ const s=DAYS[n];mod.textContent="";
+ const add=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;mod.appendChild(e);return e;};
+ add("p","d",n+" décembre"+(n===24?" ⭐":""));
+ if(!s.src&&!apercu){add("h2","","Une surprise se prépare…");add("div","ph","🎅 Le lutin termine encore la surprise du jour. Revenez un peu plus tard !");const c0=add("button","btn","Fermer");c0.onclick=()=>dlg.close();dlg.showModal();return;}
+ add("h2","",s.titre);
+ if(s.type==="video"){
+  if(s.src){const v=add("video");v.src=s.src;v.controls=true;v.playsInline=true;v.preload="metadata";v.onerror=()=>{if(v._e)return;v._e=1;const a=document.createElement("a");a.href=s.src;a.target="_blank";a.rel="noopener";a.textContent="La vidéo ne se lance pas ? Cliquez ici pour l’ouvrir";a.style.cssText="display:block;font-size:1.4rem;margin:.8rem 0;color:#b3202a;font-weight:bold";v.after(a);};}
+  else add("div","ph","🎬 La vidéo de la famille apparaîtra ici");
+ }else{const i=add("img");i.src=s.src||ph(n,0);i.alt=s.titre;}
+ add("p","t",s.texte);
+ const c=add("button","btn","Fermer");c.onclick=()=>dlg.close();
+ dlg.showModal();
+}
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+dlg.addEventListener("close",()=>mod.querySelectorAll("video").forEach(v=>v.pause()));
+function mode(){
+ const want=(location.hash==="#apercu"||window._f===1)&&!window._sim;
+ if(want&&!owner&&!window._asked){window._asked=1;ask();}
+ apercu=owner&&want;document.body.classList.toggle("apercu",apercu);document.body.classList.toggle("sim",owner&&!!window._sim);document.getElementById("mt").textContent=window._sim?"Simulation : nous sommes le "+window._sim+" décembre":"Mode aperçu";document.getElementById("sim").value=window._sim||0;
+ if(apercu){opened=new Set(Object.keys(DAYS).map(Number));}else if(window._sim){opened=new Set();}else load();
+ paint();
+}
+document.getElementById("ref").onclick=()=>{opened=new Set();paint();};
+document.getElementById("tout").onclick=()=>{opened=new Set(Object.keys(DAYS).map(Number));paint();};
+window.addEventListener("hashchange",mode);
+let _c=0,_t;document.querySelector("h1").onclick=()=>{_c++;clearTimeout(_t);_t=setTimeout(()=>_c=0,2500);if(_c>=5){_c=0;if(window._sim){window._sim=0;window._f=0;}else window._f=window._f===1?0:1;window._asked=0;mode();}};
+const HASH="3c08d6e0192ce28c27133e2d10f767a35f383e8239c0f5df7179855c3bcb0b7d";
+let owner=false;try{owner=localStorage.getItem("apOK")==="1"}catch(e){}
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+function ask(){mod.textContent="";const h=document.createElement("h2");h.textContent="Code du lutin";const i=document.createElement("input");i.type="password";i.style.cssText="font-size:1.4rem;padding:.6rem;width:80%;margin:.5rem 0";const m=document.createElement("p");m.className="t";const b=document.createElement("button");b.className="btn";b.textContent="Valider";b.onclick=async()=>{if(await sha(i.value)===HASH){owner=true;try{localStorage.setItem("apOK","1")}catch(e){}dlg.close();mode();}else m.textContent="Code incorrect.";};mod.append(h,i,m,b);dlg.showModal();}
+const sel=document.getElementById("sim");sel.innerHTML='<option value="0">date réelle</option>'+Array.from({length:24},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+' décembre</option>').join("");sel.onchange=()=>{window._sim=+sel.value;mode();};
+build();mode();
+// ====== neige ======
+(function(){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const c=document.getElementById("snow"),x=c.getContext("2d");let w,h;
+ const f=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1.5+Math.random()*3,v:.25+Math.random()*.6,p:Math.random()*6}));
+ function rs(){w=c.width=innerWidth;h=c.height=innerHeight;}rs();addEventListener("resize",rs);
+ (function t(){x.clearRect(0,0,w,h);x.fillStyle="rgba(255,255,255,.85)";
+  f.forEach(o=>{o.y+=o.v/h*1.6;o.p+=.01;if(o.y>1.02){o.y=-.02;o.x=Math.random();}
+   x.beginPath();x.arc((o.x+Math.sin(o.p)*.01)*w,o.y*h,o.r,0,7);x.fill();});
+  requestAnimationFrame(t);})();
+})();
+</script>
+</body>
+</html>
