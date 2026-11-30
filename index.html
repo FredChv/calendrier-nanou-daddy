@@ -81,7 +81,10 @@ dialog::backdrop{background:#000a}
 // type: "photo" | "video" ; src: lien du fichier (vide = exemple)
 const DAYS={};
 for(let n=1;n<=24;n++){DAYS[n]={type:n%3===0||n===24?"video":"photo",titre:n===24?"Joyeux Noël !":"Surprise du "+n+" décembre",texte:"Exemple : ici, un petit mot de la famille pour accompagner la "+(n%3===0||n===24?"vidéo":"photo")+".",src:""};}
-DAYS[1]={type:"video",titre:"Le premier jour de l’Avent !",texte:"Avec tout notre amour, pour ouvrir ce calendrier. 🎄",src:"jour01.mp4"};
+DAYS[1]={type:"video",titre:"Le sapin se prépare",texte:"Pour commencer ce Calendrier, quoi de mieux que de lancer la décoration du Sapin ?",src:"jour01.mp4"};
+DAYS[2]={type:"video",titre:"Elfie & Cookie arrivent !",texte:"Nous sommes prêts pour accueillir Elfie & Cookie, nos lutins farceurs au pied du Sapin.",src:"jour02.mp4"};
+DAYS[3]={type:"video",titre:"Des filous au micro",texte:"Les enfants ont un message pour vous, mais ce sont des filous !",src:"jour03.mp4"};
+DAYS[4]={type:"video",titre:"Un message plus ancien",texte:"Ce message est plus ancien que le dernier !",src:"jour04.mp4"};
 const ORDRE=[7,19,3,14,22,9,1,16,11,5,20,12,2,17,8,23,4,13,21,6,18,10,15];
 const ANNEE=2026,KEY="avent"+ANNEE;
 const grid=document.getElementById("grid"),dlg=document.getElementById("dlg"),mod=document.getElementById("mod"),toast=document.getElementById("toast");
